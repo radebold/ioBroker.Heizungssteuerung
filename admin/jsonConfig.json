@@ -11,8 +11,8 @@
         "_intro": {
           "type": "staticText",
           "text": {
-            "en": "The adapter evaluates calendar entries and writes the configured Stiebel ISG operating mode to the selected target state. Keep dry-run enabled until the rules are tested.",
-            "de": "Der Adapter wertet Kalendereinträge aus und schreibt die konfigurierte Stiebel-ISG-Betriebsart in den ausgewählten Ziel-State. Dry-Run aktiv lassen, bis die Regeln getestet sind."
+            "en": "The adapter reads one Google/iCal calendar and writes the matching Stiebel ISG operating mode to the selected target state. Start with dry-run enabled.",
+            "de": "Der Adapter liest einen Google/iCal-Kalender und schreibt die passende Stiebel-ISG-Betriebsart in den ausgewählten Ziel-State. Zuerst mit aktivem Dry-Run testen."
           },
           "newLine": true,
           "sm": 12
@@ -30,19 +30,19 @@
         "targetState": {
           "type": "objectId",
           "label": {
-            "en": "Heating operating mode state to write to",
-            "de": "Betriebsart-State der Heizung, der geschrieben werden soll"
+            "en": "Heating operating mode state",
+            "de": "Betriebsart-State der Heizung"
           },
           "types": [
             "state"
           ],
           "newLine": true,
           "sm": 8,
+          "default": "stiebel-isg.0.Start.val39",
           "help": {
-            "en": "For your Stiebel ISG heating this is expected to be stiebel-isg.0.Start.val39. Use the search field to select another ioBroker state if needed.",
-            "de": "Für deine Stiebel-ISG-Heizung ist das voraussichtlich stiebel-isg.0.Start.val39. Über das Suchfeld kann ein anderer ioBroker-State übernommen werden."
-          },
-          "default": "stiebel-isg.0.Start.val39"
+            "en": "For your Stiebel ISG this is normally stiebel-isg.0.Start.val39. The adapter reads its states map and writes the numeric value.",
+            "de": "Für deine Stiebel ISG ist das normalerweise stiebel-isg.0.Start.val39. Der Adapter liest die States-Zuordnung und schreibt den numerischen Wert."
+          }
         },
         "writeAck": {
           "type": "checkbox",
@@ -51,7 +51,11 @@
             "de": "Mit ack=true schreiben"
           },
           "default": false,
-          "sm": 4
+          "sm": 4,
+          "help": {
+            "en": "Normally leave disabled. Commands to adapters are usually written with ack=false.",
+            "de": "Normalerweise aus lassen. Befehle an Adapter werden üblicherweise mit ack=false geschrieben."
+          }
         },
         "pollInterval": {
           "type": "number",
@@ -68,24 +72,32 @@
         "preStartMinutes": {
           "type": "number",
           "label": {
-            "en": "Activate minutes before event start",
-            "de": "Minuten vor Terminbeginn aktivieren"
+            "en": "Activate x minutes before event start",
+            "de": "x Minuten vor Terminbeginn aktivieren"
           },
           "min": 0,
           "max": 1440,
           "default": 60,
-          "sm": 4
+          "sm": 4,
+          "help": {
+            "en": "Example: 60 means the selected operating mode becomes active one hour before the event starts.",
+            "de": "Beispiel: 60 bedeutet, dass die gewählte Betriebsart eine Stunde vor Terminbeginn aktiv wird."
+          }
         },
         "postEndMinutes": {
           "type": "number",
           "label": {
-            "en": "Keep mode minutes after event end",
-            "de": "Modus Minuten nach Terminende halten"
+            "en": "End offset in minutes (+ after end / - before end)",
+            "de": "Ende-Verschiebung in Minuten (+ nach Ende / - vor Ende)"
           },
-          "min": 0,
+          "min": -1440,
           "max": 1440,
           "default": 0,
-          "sm": 4
+          "sm": 4,
+          "help": {
+            "en": "0 = until event end. 60 = keep for 60 minutes after event end. -60 = stop 60 minutes before event end.",
+            "de": "0 = bis Terminende. 60 = noch 60 Minuten nach Terminende halten. -60 = bereits 60 Minuten vor Terminende beenden."
+          }
         },
         "setDefaultWhenNoMatch": {
           "type": "checkbox",
@@ -157,8 +169,8 @@
             }
           ],
           "help": {
-            "en": "Only written when \"Write default mode when no calendar entry matches\" is enabled.",
-            "de": "Wird nur geschrieben, wenn „Standard-Betriebsart schreiben, wenn kein Kalendereintrag passt“ aktiviert ist."
+            "en": "Only written when default writing is enabled.",
+            "de": "Wird nur geschrieben, wenn das Schreiben der Standard-Betriebsart aktiviert ist."
           }
         }
       }
@@ -166,15 +178,15 @@
     "calendar": {
       "type": "panel",
       "label": {
-        "en": "Calendar source",
-        "de": "Kalenderquelle"
+        "en": "Calendar",
+        "de": "Kalender"
       },
       "items": {
         "_calendarHelp": {
           "type": "staticText",
           "text": {
-            "en": "Recommended: paste the private Google iCal URL ending with basic.ics. The Calendar ID is only an internal short name and must be used again in the rules, normally home.",
-            "de": "Empfohlen: Füge die private Google-iCal-URL ein, die auf basic.ics endet. Die Kalender-ID ist nur ein interner Kurzname und muss in den Regeln wiederverwendet werden, normalerweise home."
+            "en": "Paste the private Google iCal URL ending with basic.ics. The URL is stored as plain configuration so it remains readable and editable in this screen.",
+            "de": "Füge hier die private Google-iCal-URL ein, die auf basic.ics endet. Die URL wird bewusst lesbar in der Konfiguration gespeichert, damit sie in dieser Maske nicht als Zeichensalat erscheint."
           },
           "newLine": true,
           "sm": 12
@@ -182,185 +194,29 @@
         "calendarId": {
           "type": "text",
           "label": {
-            "en": "Internal calendar ID used in rules",
-            "de": "Interne Kalender-ID für die Regeln"
+            "en": "Calendar ID used in rules",
+            "de": "Kalender-ID für die Regeln"
           },
-          "default": "home",
+          "default": "Familie",
           "newLine": true,
           "sm": 4,
           "help": {
-            "en": "Free internal name, for example home. Use the same value in the rules column Calendar ID.",
-            "de": "Frei wählbarer interner Name, z. B. home. Genau diesen Wert verwendest du später in der Regel-Spalte Kalender-ID."
+            "en": "Internal short name. Use exactly the same value in the rules.",
+            "de": "Interner Kurzname. Genau diesen Wert verwendest du in den Regeln."
           }
-        },
-        "calendarName": {
-          "type": "text",
-          "label": {
-            "en": "Display name",
-            "de": "Anzeigename"
-          },
-          "default": "Familienkalender",
-          "sm": 4
-        },
-        "calendarSourceType": {
-          "type": "select",
-          "label": {
-            "en": "Calendar source type",
-            "de": "Art der Kalenderquelle"
-          },
-          "default": "ical",
-          "sm": 4,
-          "options": [
-            {
-              "label": {
-                "en": "Private Google/iCal URL (recommended)",
-                "de": "Private Google/iCal-URL (empfohlen)"
-              },
-              "value": "ical"
-            },
-            {
-              "label": {
-                "en": "ioBroker calendar state (advanced)",
-                "de": "ioBroker-Kalender-State (erweitert)"
-              },
-              "value": "state"
-            }
-          ]
         },
         "calendarIcsUrl": {
           "type": "text",
           "label": {
-            "en": "Private Google/iCal URL ending with basic.ics",
-            "de": "Private Google/iCal-URL, endet mit basic.ics"
+            "en": "Private Google/iCal URL",
+            "de": "Private Google/iCal-URL"
           },
           "newLine": true,
           "sm": 12,
-          "encrypted": true,
           "help": {
-            "en": "Paste the private Google Calendar iCal address here. Do not store this URL in GitHub because it grants read access to the calendar.",
-            "de": "Hier die private Google-Kalender-iCal-Adresse einfügen. Diese URL nicht in GitHub speichern, denn sie erlaubt Lesezugriff auf den Kalender."
+            "en": "Use the Google Calendar private iCal address, not the embed URL. It normally starts with https://calendar.google.com/calendar/ical/ and ends with /basic.ics.",
+            "de": "Nutze die private iCal-Adresse des Google-Kalenders, nicht die Embed-URL. Sie beginnt normalerweise mit https://calendar.google.com/calendar/ical/ und endet mit /basic.ics."
           }
-        },
-        "calendarStateId": {
-          "type": "objectId",
-          "label": {
-            "en": "ioBroker calendar state (only for source type ioBroker state)",
-            "de": "ioBroker-Kalender-State (nur bei Quelle ioBroker-State)"
-          },
-          "types": [
-            "state"
-          ],
-          "newLine": true,
-          "sm": 12,
-          "help": {
-            "en": "Only needed if the calendar is already available through another ioBroker adapter. Leave empty when using the private iCal URL above.",
-            "de": "Nur nötig, wenn der Kalender bereits über einen anderen ioBroker-Adapter als State vorhanden ist. Bei Nutzung der iCal-URL oben leer lassen."
-          }
-        },
-        "_legacyHelp": {
-          "type": "staticText",
-          "text": {
-            "en": "Advanced multi-calendar table. Leave empty unless you explicitly need more than one calendar source.",
-            "de": "Erweiterte Mehrkalender-Tabelle. Leer lassen, außer du brauchst ausdrücklich mehrere Kalenderquellen."
-          },
-          "newLine": true,
-          "sm": 12
-        },
-        "calendars": {
-          "type": "table",
-          "label": {
-            "en": "Additional calendar sources (optional)",
-            "de": "Zusätzliche Kalenderquellen (optional)"
-          },
-          "showSecondAddAt": 5,
-          "clone": true,
-          "uniqueColumns": [
-            "id"
-          ],
-          "encryptedAttributes": [
-            "icsUrl"
-          ],
-          "items": [
-            {
-              "attr": "enabled",
-              "type": "checkbox",
-              "title": {
-                "en": "Active",
-                "de": "Aktiv"
-              },
-              "width": "70px",
-              "default": true
-            },
-            {
-              "attr": "id",
-              "type": "text",
-              "title": {
-                "en": "Internal ID",
-                "de": "Interne ID"
-              },
-              "width": "130px",
-              "default": "home2"
-            },
-            {
-              "attr": "name",
-              "type": "text",
-              "title": {
-                "en": "Display name",
-                "de": "Anzeigename"
-              },
-              "width": "180px",
-              "default": ""
-            },
-            {
-              "attr": "sourceType",
-              "type": "select",
-              "title": {
-                "en": "Source type",
-                "de": "Quellentyp"
-              },
-              "width": "180px",
-              "default": "ical",
-              "options": [
-                {
-                  "label": {
-                    "en": "Private iCal URL",
-                    "de": "Private iCal-URL"
-                  },
-                  "value": "ical"
-                },
-                {
-                  "label": {
-                    "en": "ioBroker state",
-                    "de": "ioBroker-State"
-                  },
-                  "value": "state"
-                }
-              ]
-            },
-            {
-              "attr": "icsUrl",
-              "type": "text",
-              "title": {
-                "en": "iCal URL for source type iCal",
-                "de": "iCal-URL bei Quellentyp iCal"
-              },
-              "width": "420px",
-              "default": ""
-            },
-            {
-              "attr": "stateId",
-              "type": "objectId",
-              "title": {
-                "en": "State ID for source type state",
-                "de": "State-ID bei Quellentyp State"
-              },
-              "types": [
-                "state"
-              ],
-              "width": "360px",
-              "default": ""
-            }
-          ]
         }
       }
     },
@@ -374,8 +230,8 @@
         "_rulesHelp": {
           "type": "staticText",
           "text": {
-            "en": "Example: Calendar ID home, Field Title, Comparison contains, Search text Urlaub, Operating mode ABSENKBETRIEB. Rules are evaluated by priority. Highest number wins.",
-            "de": "Beispiel: Kalender-ID home, Feld Titel, Vergleich enthält, Suchtext Urlaub, Betriebsart ABSENKBETRIEB. Regeln werden nach Priorität ausgewertet. Die höchste Zahl gewinnt."
+            "en": "Example: Calendar ID Familie, Field Title, Comparison contains, Search text Urlaub, Operating mode ABSENKBETRIEB. Rules are evaluated by priority; highest number wins.",
+            "de": "Beispiel: Kalender-ID Familie, Feld Titel, Vergleich enthält, Suchtext Urlaub, Betriebsart ABSENKBETRIEB. Regeln werden nach Priorität ausgewertet; die höchste Zahl gewinnt."
           },
           "newLine": true,
           "sm": 12
@@ -416,7 +272,7 @@
                 "de": "Kalender-ID"
               },
               "width": "130px",
-              "default": "home"
+              "default": "Familie"
             },
             {
               "attr": "field",
@@ -583,8 +439,8 @@
                 }
               ],
               "help": {
-                "en": "The label is converted to the numeric value of the selected target state automatically.",
-                "de": "Die Bezeichnung wird automatisch auf den Zahlenwert des ausgewählten Ziel-States umgesetzt."
+                "en": "The label is converted to the numeric state value automatically.",
+                "de": "Die Bezeichnung wird automatisch in den numerischen State-Wert umgewandelt."
               }
             },
             {
@@ -596,8 +452,10 @@
               },
               "width": "100px",
               "default": 100,
-              "min": 0,
-              "max": 10000
+              "help": {
+                "en": "Highest priority wins if multiple entries match.",
+                "de": "Die höchste Priorität gewinnt, wenn mehrere Einträge passen."
+              }
             }
           ]
         }

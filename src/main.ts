@@ -118,13 +118,18 @@ class Heizungsmodi extends utils.Adapter {
 
         return {
             pollInterval: this.toNumber(native.pollInterval, 60),
+            calendarSourceType: native.calendarSourceType === 'state' ? 'state' : 'ical',
+            calendarId: this.toStringSafe(native.calendarId),
+            calendarName: this.toStringSafe(native.calendarName),
+            calendarStateId: this.toStringSafe(native.calendarStateId),
+            calendarIcsUrl: this.toStringSafe(native.calendarIcsUrl),
             dryRun: native.dryRun !== false,
             targetState: this.toStringSafe(native.targetState),
             writeAck: native.writeAck === true,
             setDefaultWhenNoMatch: native.setDefaultWhenNoMatch === true,
             defaultMode: native.defaultMode ?? 'AUTOMATIK',
             preStartMinutes: Math.max(0, this.toNumber(native.preStartMinutes, 60)),
-            postEndMinutes: Math.max(0, this.toNumber(native.postEndMinutes, 0)),
+            postEndMinutes: Math.min(1440, Math.max(-1440, this.toNumber(native.postEndMinutes, 0))),
             calendars: this.getCalendarSources(native),
             rules: Array.isArray(native.rules) ? native.rules : [],
         };

@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "heizungsmodi",
-    "version": "0.6.2",
+    "version": "0.6.4",
     "news": {
+      "0.6.4": {
+        "en": "Fix TypeScript build for GitHub URL installation and keep the simplified one-calendar configuration.",
+        "de": "Korrektur des TypeScript-Builds fuer die GitHub-URL-Installation und Beibehaltung der vereinfachten Ein-Kalender-Konfiguration."
+      },
+      "0.6.3": {
+        "en": "Simplify calendar UI to one direct iCal URL, store the URL readable instead of encrypted in the form, and allow negative end offsets.",
+        "de": "Kalender-UI auf eine direkte iCal-URL vereinfacht, URL in der Maske lesbar statt verschlüsselt gespeichert und negative Ende-Verschiebungen erlaubt."
+      },
       "0.6.2": {
         "en": "Add predefined Stiebel ISG operating modes and default target state for easier configuration.",
         "de": "Vordefinierte Stiebel-ISG-Betriebsarten und Standard-Ziel-State für einfachere Konfiguration ergänzt."
@@ -87,15 +95,18 @@
     "defaultMode": "AUTOMATIK",
     "preStartMinutes": 60,
     "postEndMinutes": 0,
-    "calendars": [],
-    "rules": [],
+    "rules": [
+
+    ],
+    "calendarId": "Familie",
+    "calendarIcsUrl": "",
     "calendarSourceType": "ical",
-    "calendarId": "home",
-    "calendarName": "Familienkalender",
-    "calendarStateId": "",
-    "calendarIcsUrl": ""
+    "calendarName": "",
+    "calendarStateId": ""
   },
-  "objects": [],
+  "objects": [
+
+  ],
   "instanceObjects": [
     {
       "_id": "info.connection",
@@ -108,7 +119,8 @@
         "write": false,
         "def": false
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "control.forceEvaluation",
@@ -121,7 +133,8 @@
         "write": true,
         "def": false
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.currentMode",
@@ -134,7 +147,8 @@
         "write": false,
         "def": ""
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.activeRule",
@@ -147,7 +161,8 @@
         "write": false,
         "def": ""
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.matchedEvent",
@@ -160,7 +175,8 @@
         "write": false,
         "def": ""
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.lastEvaluation",
@@ -173,7 +189,8 @@
         "write": false,
         "def": 0
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.lastWrite",
@@ -186,7 +203,8 @@
         "write": false,
         "def": ""
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.dryRun",
@@ -199,7 +217,8 @@
         "write": false,
         "def": true
       },
-      "native": {}
+      "native": {
+      }
     },
     {
       "_id": "result.lastError",
@@ -212,7 +231,8 @@
         "write": false,
         "def": ""
       },
-      "native": {}
+      "native": {
+      }
     }
   ]
 }

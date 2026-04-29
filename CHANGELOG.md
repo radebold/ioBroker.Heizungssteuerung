@@ -1,3 +1,12 @@
+# Changelog
+
+## 0.6.4 (2026-04-29)
+
+- Simplified calendar configuration to one direct Google/iCal URL.
+- Removed confusing display name, source type, calendar state and additional calendar table from the Admin UI.
+- Calendar URL is no longer marked as encrypted in JSON-Config so it remains readable/editable in the Admin form.
+- Allows negative end offset values, e.g. -60 to end the matching mode 60 minutes before the event ends.
+
 ## 0.6.2 (2026-04-29)
 
 - Added predefined Stiebel ISG operating modes: 0 NOTBETRIEB, 1 BEREITSCHAFT, 3 TAGBETRIEB, 4 ABSENKBETRIEB, 5 WARMWASSER, 11 AUTOMATIK, 14 HANDBETRIEB.
