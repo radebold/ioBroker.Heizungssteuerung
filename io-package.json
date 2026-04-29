@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "heizungssteuerung",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "news": {
+      "0.5.1": {
+        "en": "Fix installation metadata: runtime states are now declared as instanceObjects and license information was added.",
+        "de": "Korrektur der Installations-Metadaten: Laufzeit-States werden jetzt als instanceObjects angelegt und Lizenzinformationen wurden ergänzt."
+      },
       "0.5.0": {
         "en": "Initial TypeScript adapter for calendar based heating mode control.",
         "de": "Initialer TypeScript-Adapter zur kalenderbasierten Steuerung der Heizungs-Betriebsart."
@@ -27,11 +31,10 @@
       "heat-pump",
       "climate-control"
     ],
-    "license": "MIT",
     "platform": "Javascript/Node.js",
     "main": "build/main.js",
     "icon": "heizungssteuerung.svg",
-    "enabled": true,
+    "enabled": false,
     "extIcon": "https://raw.githubusercontent.com/radebold/ioBroker.Heizungssteuerung/main/admin/heizungssteuerung.svg",
     "readme": "https://github.com/radebold/ioBroker.Heizungssteuerung/blob/main/README.md",
     "loglevel": "info",
@@ -52,7 +55,11 @@
       {
         "admin": ">=6.0.0"
       }
-    ]
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    }
   },
   "native": {
     "pollInterval": 60,
@@ -66,7 +73,8 @@
     "calendars": [],
     "rules": []
   },
-  "objects": [
+  "objects": [],
+  "instanceObjects": [
     {
       "_id": "info.connection",
       "type": "state",
