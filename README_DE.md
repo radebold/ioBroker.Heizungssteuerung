@@ -100,3 +100,21 @@ Für die Aufnahme ins Repository nach dem Push den offiziellen Adapter-Checker a
 ## Lizenz
 
 MIT
+
+## Installation aus GitHub bei Code 25
+
+Falls `iobroker url ...` nach erfolgreichem npm-Build mit `Cannot install ...: 0` abbricht, den Adapter-Namen explizit angeben oder manuell installieren:
+
+```bash
+cd /opt/iobroker
+iobroker url https://github.com/radebold/ioBroker.Heizungssteuerung.git heizungssteuerung --host iob --debug
+```
+
+Alternative:
+
+```bash
+cd /opt/iobroker
+npm install github:radebold/ioBroker.Heizungssteuerung#main
+iobroker upload heizungssteuerung
+iobroker add heizungssteuerung --host iob
+```

@@ -1,15 +1,20 @@
 # Changelog
 
-### 0.5.1
+## 0.5.2
 
-- Fixed ioBroker install metadata by moving runtime states from `objects` to `instanceObjects`.
-- Added `common.licenseInformation`.
-- Disabled automatic instance start after creation; configure first, then enable.
+* Improved GitHub installation compatibility by removing the npm `prepare` lifecycle script.
+* Added legacy `common.title` fallback while keeping `titleLang`.
+* Runtime states remain declared as `instanceObjects`.
 
-## 0.5.0 (2026-04-29)
+## 0.5.1
 
-- Initial TypeScript adapter for calendar based heating mode control.
-- Added JSON Config based admin UI.
-- Added calendar source configuration for ioBroker states and Google/iCal URLs.
-- Added state object selector/search fields for source and target states.
-- Added rule based comparison engine and dry-run mode.
+* Fix installation metadata: runtime states are now declared as instanceObjects.
+* Added license information metadata.
+* Adapter instance is disabled by default until configured.
+
+## 0.5.0
+
+* Initial TypeScript version.
+* JSON Config admin UI.
+* Calendar source and rule tables.
+* Dry-run and runtime result states.

@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "heizungssteuerung",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "news": {
+      "0.5.2": {
+        "en": "Improve GitHub installation compatibility: install uses committed build output and includes a legacy title fallback.",
+        "de": "Verbesserte GitHub-Installationskompatibilität: Installation nutzt das eingecheckte Build-Ergebnis und enthält einen Title-Fallback."
+      },
       "0.5.1": {
         "en": "Fix installation metadata: runtime states are now declared as instanceObjects and license information was added.",
         "de": "Korrektur der Installations-Metadaten: Laufzeit-States werden jetzt als instanceObjects angelegt und Lizenzinformationen wurden ergänzt."
@@ -59,7 +63,8 @@
     "licenseInformation": {
       "type": "free",
       "license": "MIT"
-    }
+    },
+    "title": "Heating Mode Control"
   },
   "native": {
     "pollInterval": 60,
