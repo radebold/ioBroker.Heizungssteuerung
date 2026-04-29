@@ -1,0 +1,9 @@
+node_modules/
+build/
+coverage/
+.nyc_output/
+*.tgz
+.DS_Store
+.idea/
+.vscode/.history/
+npm-debug.log*

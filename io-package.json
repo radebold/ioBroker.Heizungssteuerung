@@ -1,0 +1,188 @@
+{
+  "common": {
+    "name": "heizungssteuerung",
+    "version": "0.5.0",
+    "news": {
+      "0.5.0": {
+        "en": "Initial TypeScript adapter for calendar based heating mode control.",
+        "de": "Initialer TypeScript-Adapter zur kalenderbasierten Steuerung der Heizungs-Betriebsart."
+      }
+    },
+    "titleLang": {
+      "en": "Heating Mode Control",
+      "de": "Heizungssteuerung"
+    },
+    "desc": {
+      "en": "Controls a heating operating mode from Google Calendar/iCal entries or ioBroker calendar states.",
+      "de": "Steuert die Betriebsart einer Heizung anhand von Google-Kalender/iCal-Einträgen oder ioBroker-Kalender-States."
+    },
+    "authors": [
+      "Thomas Radeboldt"
+    ],
+    "keywords": [
+      "heating",
+      "calendar",
+      "google-calendar",
+      "stiebel",
+      "heat-pump",
+      "climate-control"
+    ],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "main": "build/main.js",
+    "icon": "heizungssteuerung.svg",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/radebold/ioBroker.Heizungssteuerung/main/admin/heizungssteuerung.svg",
+    "readme": "https://github.com/radebold/ioBroker.Heizungssteuerung/blob/main/README.md",
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "climate-control",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "poll",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=6.0.0"
+      }
+    ]
+  },
+  "native": {
+    "pollInterval": 60,
+    "dryRun": true,
+    "targetState": "",
+    "writeAck": false,
+    "setDefaultWhenNoMatch": false,
+    "defaultMode": "AUTOMATIK",
+    "preStartMinutes": 60,
+    "postEndMinutes": 0,
+    "calendars": [],
+    "rules": []
+  },
+  "objects": [
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Adapter connection state",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.forceEvaluation",
+      "type": "state",
+      "common": {
+        "role": "button",
+        "name": "Force calendar evaluation",
+        "type": "boolean",
+        "read": true,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.currentMode",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Current calculated heating mode",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.activeRule",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Active rule",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.matchedEvent",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Matched calendar event",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.lastEvaluation",
+      "type": "state",
+      "common": {
+        "role": "date",
+        "name": "Last evaluation timestamp",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.lastWrite",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Last write result",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.dryRun",
+      "type": "state",
+      "common": {
+        "role": "indicator",
+        "name": "Dry-run mode active",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": true
+      },
+      "native": {}
+    },
+    {
+      "_id": "result.lastError",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Last error",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    }
+  ]
+}

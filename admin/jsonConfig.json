@@ -1,0 +1,396 @@
+{
+  "type": "tabs",
+  "items": {
+    "general": {
+      "type": "panel",
+      "label": {
+        "en": "General",
+        "de": "Allgemein"
+      },
+      "items": {
+        "_intro": {
+          "type": "staticText",
+          "text": {
+            "en": "The adapter evaluates calendar entries and writes the configured heating operating mode to the selected target state. Keep dry-run enabled until the rules are tested.",
+            "de": "Der Adapter wertet Kalendereinträge aus und schreibt die konfigurierte Heizungs-Betriebsart in den ausgewählten Ziel-State. Dry-Run aktiv lassen, bis die Regeln getestet sind."
+          },
+          "newLine": true,
+          "sm": 12
+        },
+        "dryRun": {
+          "type": "checkbox",
+          "label": {
+            "en": "Dry-run only (do not write to heating)",
+            "de": "Nur testen / Dry-Run (nicht in die Heizung schreiben)"
+          },
+          "default": true,
+          "newLine": true,
+          "sm": 6
+        },
+        "targetState": {
+          "type": "objectId",
+          "label": {
+            "en": "Target state for heating mode",
+            "de": "Ziel-State für Betriebsart"
+          },
+          "types": [
+            "state"
+          ],
+          "newLine": true,
+          "sm": 8
+        },
+        "writeAck": {
+          "type": "checkbox",
+          "label": {
+            "en": "Write with ack=true",
+            "de": "Mit ack=true schreiben"
+          },
+          "default": false,
+          "sm": 4
+        },
+        "pollInterval": {
+          "type": "number",
+          "label": {
+            "en": "Evaluation interval in seconds",
+            "de": "Prüfintervall in Sekunden"
+          },
+          "min": 10,
+          "max": 86400,
+          "default": 60,
+          "newLine": true,
+          "sm": 4
+        },
+        "preStartMinutes": {
+          "type": "number",
+          "label": {
+            "en": "Activate minutes before event start",
+            "de": "Minuten vor Terminbeginn aktivieren"
+          },
+          "min": 0,
+          "max": 1440,
+          "default": 60,
+          "sm": 4
+        },
+        "postEndMinutes": {
+          "type": "number",
+          "label": {
+            "en": "Keep mode minutes after event end",
+            "de": "Modus Minuten nach Terminende halten"
+          },
+          "min": 0,
+          "max": 1440,
+          "default": 0,
+          "sm": 4
+        },
+        "setDefaultWhenNoMatch": {
+          "type": "checkbox",
+          "label": {
+            "en": "Write default mode when no rule matches",
+            "de": "Standard-Betriebsart schreiben, wenn keine Regel passt"
+          },
+          "default": false,
+          "newLine": true,
+          "sm": 6
+        },
+        "defaultMode": {
+          "type": "text",
+          "label": {
+            "en": "Default heating mode/value",
+            "de": "Standard-Betriebsart/Wert"
+          },
+          "default": "AUTOMATIK",
+          "sm": 6
+        }
+      }
+    },
+    "calendars": {
+      "type": "panel",
+      "label": {
+        "en": "Calendars",
+        "de": "Kalender"
+      },
+      "items": {
+        "_calendarHelp": {
+          "type": "staticText",
+          "text": {
+            "en": "Define one or more calendar sources. Use either an ioBroker state from the iCal/Google Calendar adapter or a private Google Calendar iCal URL.",
+            "de": "Lege eine oder mehrere Kalenderquellen an. Nutze entweder einen ioBroker-State aus dem iCal-/Google-Kalender-Adapter oder eine private Google-Kalender-iCal-URL."
+          },
+          "newLine": true,
+          "sm": 12
+        },
+        "calendars": {
+          "type": "table",
+          "label": {
+            "en": "Calendar sources",
+            "de": "Kalenderquellen"
+          },
+          "showSecondAddAt": 5,
+          "clone": true,
+          "uniqueColumns": [
+            "id"
+          ],
+          "encryptedAttributes": [
+            "icsUrl"
+          ],
+          "items": [
+            {
+              "attr": "enabled",
+              "type": "checkbox",
+              "title": {
+                "en": "Active",
+                "de": "Aktiv"
+              },
+              "width": "75px",
+              "default": true
+            },
+            {
+              "attr": "id",
+              "type": "text",
+              "title": {
+                "en": "Calendar ID",
+                "de": "Kalender-ID"
+              },
+              "width": "150px",
+              "default": "home"
+            },
+            {
+              "attr": "name",
+              "type": "text",
+              "title": {
+                "en": "Name",
+                "de": "Name"
+              },
+              "width": "180px",
+              "default": ""
+            },
+            {
+              "attr": "sourceType",
+              "type": "select",
+              "title": {
+                "en": "Source",
+                "de": "Quelle"
+              },
+              "width": "150px",
+              "default": "state",
+              "options": [
+                {
+                  "label": {
+                    "en": "ioBroker state",
+                    "de": "ioBroker-State"
+                  },
+                  "value": "state"
+                },
+                {
+                  "label": {
+                    "en": "Google/iCal URL",
+                    "de": "Google/iCal-URL"
+                  },
+                  "value": "ical"
+                }
+              ]
+            },
+            {
+              "attr": "stateId",
+              "type": "objectId",
+              "title": {
+                "en": "Calendar state",
+                "de": "Kalender-State"
+              },
+              "types": [
+                "state"
+              ],
+              "width": "360px",
+              "default": ""
+            },
+            {
+              "attr": "icsUrl",
+              "type": "text",
+              "title": {
+                "en": "Private iCal URL",
+                "de": "Private iCal-URL"
+              },
+              "width": "420px",
+              "default": ""
+            }
+          ]
+        }
+      }
+    },
+    "rules": {
+      "type": "panel",
+      "label": {
+        "en": "Rules",
+        "de": "Regeln"
+      },
+      "items": {
+        "_rulesHelp": {
+          "type": "staticText",
+          "text": {
+            "en": "Rules are evaluated by priority. The first matching rule writes its target value. If the target state defines enum states, labels like AUTOMATIK can be mapped automatically to the matching numeric/state key.",
+            "de": "Regeln werden nach Priorität ausgewertet. Die erste passende Regel schreibt ihren Zielwert. Wenn der Ziel-State Enum-Werte definiert, können Bezeichnungen wie AUTOMATIK automatisch auf den passenden numerischen/State-Schlüssel gemappt werden."
+          },
+          "newLine": true,
+          "sm": 12
+        },
+        "rules": {
+          "type": "table",
+          "label": {
+            "en": "Calendar comparisons and heating modes",
+            "de": "Kalender-Vergleiche und Betriebsarten"
+          },
+          "showSecondAddAt": 5,
+          "clone": true,
+          "items": [
+            {
+              "attr": "enabled",
+              "type": "checkbox",
+              "title": {
+                "en": "Active",
+                "de": "Aktiv"
+              },
+              "width": "75px",
+              "default": true
+            },
+            {
+              "attr": "calendarId",
+              "type": "text",
+              "title": {
+                "en": "Calendar ID",
+                "de": "Kalender-ID"
+              },
+              "width": "150px",
+              "default": "home"
+            },
+            {
+              "attr": "field",
+              "type": "select",
+              "title": {
+                "en": "Field",
+                "de": "Feld"
+              },
+              "width": "130px",
+              "default": "all",
+              "options": [
+                {
+                  "label": {
+                    "en": "All",
+                    "de": "Alle"
+                  },
+                  "value": "all"
+                },
+                {
+                  "label": {
+                    "en": "Title",
+                    "de": "Titel"
+                  },
+                  "value": "title"
+                },
+                {
+                  "label": {
+                    "en": "Description",
+                    "de": "Beschreibung"
+                  },
+                  "value": "description"
+                },
+                {
+                  "label": {
+                    "en": "Location",
+                    "de": "Ort"
+                  },
+                  "value": "location"
+                },
+                {
+                  "label": {
+                    "en": "Raw data",
+                    "de": "Rohdaten"
+                  },
+                  "value": "raw"
+                }
+              ]
+            },
+            {
+              "attr": "compare",
+              "type": "select",
+              "title": {
+                "en": "Comparison",
+                "de": "Vergleich"
+              },
+              "width": "150px",
+              "default": "contains",
+              "options": [
+                {
+                  "label": {
+                    "en": "contains",
+                    "de": "enthält"
+                  },
+                  "value": "contains"
+                },
+                {
+                  "label": {
+                    "en": "equals",
+                    "de": "ist gleich"
+                  },
+                  "value": "equals"
+                },
+                {
+                  "label": {
+                    "en": "starts with",
+                    "de": "beginnt mit"
+                  },
+                  "value": "startsWith"
+                },
+                {
+                  "label": {
+                    "en": "ends with",
+                    "de": "endet mit"
+                  },
+                  "value": "endsWith"
+                },
+                {
+                  "label": {
+                    "en": "regular expression",
+                    "de": "RegEx"
+                  },
+                  "value": "regex"
+                }
+              ]
+            },
+            {
+              "attr": "pattern",
+              "type": "text",
+              "title": {
+                "en": "Search text / RegEx",
+                "de": "Suchtext / RegEx"
+              },
+              "width": "260px",
+              "default": ""
+            },
+            {
+              "attr": "targetValue",
+              "type": "text",
+              "title": {
+                "en": "Heating mode/value",
+                "de": "Betriebsart/Wert"
+              },
+              "width": "180px",
+              "default": "AUTOMATIK"
+            },
+            {
+              "attr": "priority",
+              "type": "number",
+              "title": {
+                "en": "Priority",
+                "de": "Priorität"
+              },
+              "width": "110px",
+              "default": 100,
+              "min": 0,
+              "max": 10000
+            }
+          ]
+        }
+      }
+    }
+  }
+}
