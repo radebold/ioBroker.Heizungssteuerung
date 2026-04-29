@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+* Fixed GitHub URL installation compatibility for ioBroker Admin/Katze.
+* Re-enabled npm `prepare` build for Git installs.
+* Adjusted `.gitignore` so `build/` can be committed when installing from GitHub URL.
+
 ## 0.5.2
 
 * Improved GitHub installation compatibility by removing the npm `prepare` lifecycle script.

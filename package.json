@@ -1,6 +1,6 @@
 {
   "name": "iobroker.heizungssteuerung",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Calendar based heating mode control adapter for ioBroker",
   "author": {
     "name": "Thomas Radeboldt"
@@ -60,6 +60,7 @@
     "test": "npm run test:ts && npm run test:package",
     "translate": "translate-adapter",
     "release": "release-script",
+    "prepare": "npm run build",
     "prepack": "npm run build"
   },
   "readmeFilename": "README.md"

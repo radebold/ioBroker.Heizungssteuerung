@@ -89,7 +89,7 @@ npm pack --dry-run
 For repository admission, run the official adapter checker after pushing the repository.
 
 ## Changelog
-### 0.5.2
+### 0.5.3
 
 * Fixed ioBroker install metadata (`instanceObjects`).
 * Added license metadata for repository checks.

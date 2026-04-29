@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "heizungssteuerung",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "news": {
+      "0.5.3": {
+        "en": "Fix GitHub URL installation via ioBroker Admin: build output can be committed and prepare builds TypeScript during git install.",
+        "de": "Korrektur der GitHub-URL-Installation über ioBroker Admin: Build-Ausgabe kann committed werden und prepare baut TypeScript während der Git-Installation."
+      },
       "0.5.2": {
         "en": "Improve GitHub installation compatibility: install uses committed build output and includes a legacy title fallback.",
         "de": "Verbesserte GitHub-Installationskompatibilität: Installation nutzt das eingecheckte Build-Ergebnis und enthält einen Title-Fallback."
