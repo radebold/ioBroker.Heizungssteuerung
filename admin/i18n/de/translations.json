@@ -1,5 +1,5 @@
 {
-  "Heating Mode Control": "Heizungssteuerung",
-  "Heating control": "Heizungssteuerung",
+  "Heating Mode Scheduler": "Heizungsmodi",
+  "Heating modes": "Heizungsmodi",
   "Controls a heating operating mode from Google Calendar/iCal entries or ioBroker calendar states.": "Steuert die Betriebsart einer Heizung anhand von Google-Kalender/iCal-Einträgen oder ioBroker-Kalender-States."
 }

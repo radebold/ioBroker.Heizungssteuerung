@@ -1,5 +1,5 @@
 {
-  "Heating Mode Control": "Heating Mode Control",
-  "Heating control": "Heating control",
+  "Heating Mode Scheduler": "Heating Mode Scheduler",
+  "Heating modes": "Heating modes",
   "Controls a heating operating mode from Google Calendar/iCal entries or ioBroker calendar states.": "Controls a heating operating mode from Google Calendar/iCal entries or ioBroker calendar states."
 }

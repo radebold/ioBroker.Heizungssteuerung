@@ -1,4 +1,4 @@
-# ioBroker.heizungssteuerung
+# ioBroker.heizungsmodi
 
 Calendar based heating mode control for ioBroker.
 
@@ -21,7 +21,7 @@ The adapter evaluates Google Calendar/iCal entries or ioBroker calendar states a
 - Priority based rule evaluation
 - Target value mapping for enum states: if the target state defines `common.states`, a label such as `AUTOMATIK` can be mapped to the matching enum key automatically
 - Dry-run mode enabled by default
-- Manual evaluation button under `heizungssteuerung.0.control.forceEvaluation`
+- Manual evaluation button under `heizungsmodi.0.control.forceEvaluation`
 
 ## Typical setup
 
@@ -39,7 +39,7 @@ The adapter evaluates Google Calendar/iCal entries or ioBroker calendar states a
 | home | title | contains | Homeoffice | TAGBETRIEB | 100 |
 | home | all | contains | Warmwasser | WARMWASSER | 100 |
 
-6. Check the result states under `heizungssteuerung.0.result.*`.
+6. Check the result states under `heizungsmodi.0.result.*`.
 7. Disable **Dry-run** only after the result is correct.
 
 ## Values for the heating mode
@@ -68,7 +68,7 @@ The adapter downloads the iCal feed and evaluates active events. Recurring event
 
 ## Important safety note
 
-Heating controls can have real consequences. Keep dry-run enabled until you have verified the rules and target state mapping. Prefer writing to a command/control state, not to a read-only status state.
+Heating modess can have real consequences. Keep dry-run enabled until you have verified the rules and target state mapping. Prefer writing to a command/control state, not to a read-only status state.
 
 ## Development
 
@@ -89,7 +89,7 @@ npm pack --dry-run
 For repository admission, run the official adapter checker after pushing the repository.
 
 ## Changelog
-### 0.5.3
+### 0.6.0
 
 * Fixed ioBroker install metadata (`instanceObjects`).
 * Added license metadata for repository checks.

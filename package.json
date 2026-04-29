@@ -1,11 +1,11 @@
 {
-  "name": "iobroker.heizungssteuerung",
-  "version": "0.5.3",
-  "description": "Calendar based heating mode control adapter for ioBroker",
+  "name": "iobroker.heizungsmodi",
+  "version": "0.6.0",
+  "description": "Calendar based heating operating mode scheduler for ioBroker",
   "author": {
     "name": "Thomas Radeboldt"
   },
-  "homepage": "https://github.com/radebold/ioBroker.Heizungssteuerung",
+  "homepage": "https://github.com/radebold/ioBroker.heizungsmodi",
   "license": "MIT",
   "keywords": [
     "ioBroker",
@@ -18,10 +18,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/radebold/ioBroker.Heizungssteuerung.git"
+    "url": "https://github.com/radebold/ioBroker.heizungsmodi.git"
   },
   "bugs": {
-    "url": "https://github.com/radebold/ioBroker.Heizungssteuerung/issues"
+    "url": "https://github.com/radebold/ioBroker.heizungsmodi/issues"
   },
   "engines": {
     "node": ">=18"

@@ -1,11 +1,11 @@
 {
   "common": {
-    "name": "heizungssteuerung",
-    "version": "0.5.3",
+    "name": "heizungsmodi",
+    "version": "0.6.0",
     "news": {
-      "0.5.3": {
-        "en": "Fix GitHub URL installation via ioBroker Admin: build output can be committed and prepare builds TypeScript during git install.",
-        "de": "Korrektur der GitHub-URL-Installation über ioBroker Admin: Build-Ausgabe kann committed werden und prepare baut TypeScript während der Git-Installation."
+      "0.6.0": {
+        "en": "Rename adapter to heizungsmodi to avoid conflict with the existing public ioBroker.heizungssteuerung adapter and add a clearer icon.",
+        "de": "Umbenennung in heizungsmodi, um Konflikt mit dem bestehenden öffentlichen Adapter ioBroker.heizungssteuerung zu vermeiden, sowie klareres Icon ergänzt."
       },
       "0.5.2": {
         "en": "Improve GitHub installation compatibility: install uses committed build output and includes a legacy title fallback.",
@@ -21,8 +21,8 @@
       }
     },
     "titleLang": {
-      "en": "Heating Mode Control",
-      "de": "Heizungssteuerung"
+      "en": "Heating Mode Scheduler",
+      "de": "Heizungsmodi"
     },
     "desc": {
       "en": "Controls a heating operating mode from Google Calendar/iCal entries or ioBroker calendar states.",
@@ -41,10 +41,10 @@
     ],
     "platform": "Javascript/Node.js",
     "main": "build/main.js",
-    "icon": "heizungssteuerung.svg",
+    "icon": "heizungsmodi.svg",
     "enabled": false,
-    "extIcon": "https://raw.githubusercontent.com/radebold/ioBroker.Heizungssteuerung/main/admin/heizungssteuerung.svg",
-    "readme": "https://github.com/radebold/ioBroker.Heizungssteuerung/blob/main/README.md",
+    "extIcon": "https://raw.githubusercontent.com/radebold/ioBroker.heizungsmodi/main/admin/heizungsmodi.svg",
+    "readme": "https://github.com/radebold/ioBroker.heizungsmodi/blob/main/README.md",
     "loglevel": "info",
     "mode": "daemon",
     "type": "climate-control",
@@ -68,7 +68,7 @@
       "type": "free",
       "license": "MIT"
     },
-    "title": "Heating Mode Control"
+    "title": "Heating Mode Scheduler"
   },
   "native": {
     "pollInterval": 60,

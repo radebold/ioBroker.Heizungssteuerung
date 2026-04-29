@@ -49,13 +49,13 @@ interface MatchResult {
     mode: string | number | boolean;
 }
 
-class Heizungssteuerung extends utils.Adapter {
+class Heizungsmodi extends utils.Adapter {
     private evaluationTimer?: NodeJS.Timeout;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({
             ...options,
-            name: 'heizungssteuerung',
+            name: 'heizungsmodi',
         });
 
         this.on('ready', this.onReady.bind(this));
@@ -829,7 +829,7 @@ class Heizungssteuerung extends utils.Adapter {
 }
 
 if (require.main !== module) {
-    module.exports = (options: Partial<utils.AdapterOptions> | undefined): Heizungssteuerung => new Heizungssteuerung(options ?? {});
+    module.exports = (options: Partial<utils.AdapterOptions> | undefined): Heizungsmodi => new Heizungsmodi(options ?? {});
 } else {
-    void new Heizungssteuerung();
+    void new Heizungsmodi();
 }

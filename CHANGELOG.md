@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.3
+## 0.6.0
 
 * Fixed GitHub URL installation compatibility for ioBroker Admin/Katze.
 * Re-enabled npm `prepare` build for Git installs.

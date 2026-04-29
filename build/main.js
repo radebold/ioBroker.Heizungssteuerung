@@ -34,11 +34,11 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 const utils = __importStar(require("@iobroker/adapter-core"));
-class Heizungssteuerung extends utils.Adapter {
+class Heizungsmodi extends utils.Adapter {
     constructor(options = {}) {
         super({
             ...options,
-            name: 'heizungssteuerung',
+            name: 'heizungsmodi',
         });
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
@@ -694,9 +694,9 @@ class Heizungssteuerung extends utils.Adapter {
     }
 }
 if (require.main !== module) {
-    module.exports = (options) => new Heizungssteuerung(options ?? {});
+    module.exports = (options) => new Heizungsmodi(options ?? {});
 }
 else {
-    void new Heizungssteuerung();
+    void new Heizungsmodi();
 }
 //# sourceMappingURL=main.js.map

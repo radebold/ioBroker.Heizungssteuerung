@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Heizungsmodi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18324a"/>
+      <stop offset="1" stop-color="#8eb65f"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcc66"/>
+      <stop offset="1" stop-color="#f07f2f"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#bg)"/>
+  <circle cx="178" cy="232" r="92" fill="#ffffff" opacity="0.16"/>
+  <path d="M174 346c-57 0-103-41-103-94 0-38 24-70 57-92-2 28 8 54 30 75-5-51 56-85 43-142 72 45 108 94 108 158 0 56-42 95-98 95h-37z" fill="url(#flame)"/>
+  <path d="M211 327c30 0 53-22 53-55 0-25-13-49-36-70-4 23-17 40-33 55-17 16-29 31-29 50 0 13 8 20 21 20h24z" fill="#fff1cf" opacity="0.92"/>
+  <rect x="282" y="112" width="122" height="122" rx="22" fill="#ffffff" opacity="0.95"/>
+  <path d="M282 150h122" stroke="#18324a" stroke-width="18" opacity="0.85"/>
+  <path d="M314 98v36M372 98v36" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="318" cy="181" r="10" fill="#8eb65f"/>
+  <circle cx="356" cy="181" r="10" fill="#8eb65f"/>
+  <circle cx="318" cy="213" r="10" fill="#8eb65f"/>
+  <path d="M300 326h124M300 374h124" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="300" cy="326" r="33" fill="#ffffff"/>
+  <circle cx="424" cy="374" r="33" fill="#ffffff"/>
+  <path d="M300 326h124M300 374h124" stroke="#18324a" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+</svg>

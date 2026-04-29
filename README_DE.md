@@ -1,4 +1,4 @@
-# ioBroker.heizungssteuerung
+# ioBroker.heizungsmodi
 
 Kalenderbasierte Steuerung der Heizungs-Betriebsart für ioBroker.
 
@@ -21,7 +21,7 @@ Der Adapter wertet Google-Kalender/iCal-Einträge oder ioBroker-Kalender-States 
 - Prioritätsbasierte Regel-Auswertung
 - Automatisches Mapping von Enum-Werten: Wenn der Ziel-State `common.states` definiert, kann eine Bezeichnung wie `AUTOMATIK` automatisch auf den passenden Schlüssel gemappt werden
 - Dry-Run ist standardmäßig aktiv
-- Manuelle Prüfung über `heizungssteuerung.0.control.forceEvaluation`
+- Manuelle Prüfung über `heizungsmodi.0.control.forceEvaluation`
 
 ## Typische Einrichtung
 
@@ -39,7 +39,7 @@ Der Adapter wertet Google-Kalender/iCal-Einträge oder ioBroker-Kalender-States 
 | home | Titel | enthält | Homeoffice | TAGBETRIEB | 100 |
 | home | Alle | enthält | Warmwasser | WARMWASSER | 100 |
 
-6. Ergebnis unter `heizungssteuerung.0.result.*` prüfen.
+6. Ergebnis unter `heizungsmodi.0.result.*` prüfen.
 7. **Dry-Run** erst deaktivieren, wenn Ergebnis und Ziel-State korrekt sind.
 
 ## Werte für die Betriebsart
@@ -68,7 +68,7 @@ Der Adapter lädt den iCal-Feed und wertet aktive Termine aus. Serientermine wer
 
 ## Sicherheitshinweis
 
-Heizungssteuerungen können echte Auswirkungen haben. Dry-Run aktiv lassen, bis Regeln und Ziel-State-Mapping geprüft sind. Am besten in einen Befehls-/Command-State schreiben, nicht in einen reinen Status-State.
+Heizungsmodien können echte Auswirkungen haben. Dry-Run aktiv lassen, bis Regeln und Ziel-State-Mapping geprüft sind. Am besten in einen Befehls-/Command-State schreiben, nicht in einen reinen Status-State.
 
 ## Entwicklung
 
@@ -107,14 +107,14 @@ Falls `iobroker url ...` nach erfolgreichem npm-Build mit `Cannot install ...: 0
 
 ```bash
 cd /opt/iobroker
-iobroker url https://github.com/radebold/ioBroker.Heizungssteuerung.git heizungssteuerung --host iob --debug
+iobroker url https://github.com/radebold/ioBroker.heizungsmodi.git heizungsmodi --host iob --debug
 ```
 
 Alternative:
 
 ```bash
 cd /opt/iobroker
-npm install github:radebold/ioBroker.Heizungssteuerung#main
-iobroker upload heizungssteuerung
-iobroker add heizungssteuerung --host iob
+npm install github:radebold/ioBroker.heizungsmodi#main
+iobroker upload heizungsmodi
+iobroker add heizungsmodi --host iob
 ```
