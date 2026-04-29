@@ -1,3 +1,9 @@
+## 0.6.2 (2026-04-29)
+
+- Added predefined Stiebel ISG operating modes: 0 NOTBETRIEB, 1 BEREITSCHAFT, 3 TAGBETRIEB, 4 ABSENKBETRIEB, 5 WARMWASSER, 11 AUTOMATIK, 14 HANDBETRIEB.
+- Default target state set to `stiebel-isg.0.Start.val39` for this custom adapter.
+- Rule target value and default mode are now dropdowns instead of free text.
+
 # Changelog
 
 ## 0.6.0

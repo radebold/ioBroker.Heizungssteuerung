@@ -1,6 +1,6 @@
 {
   "name": "iobroker.heizungsmodi",
-  "version": "0.6.0",
+  "version": "0.6.2",
   "description": "Calendar based heating operating mode scheduler for ioBroker",
   "author": {
     "name": "Thomas Radeboldt"

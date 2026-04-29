@@ -106,3 +106,20 @@ For repository admission, run the official adapter checker after pushing the rep
 ## License
 
 MIT
+
+
+### Stiebel ISG operating modes
+
+This custom build contains predefined operating modes for the target state `stiebel-isg.0.Start.val39`:
+
+| Value | Mode |
+|---:|---|
+| 0 | NOTBETRIEB |
+| 1 | BEREITSCHAFT |
+| 3 | TAGBETRIEB |
+| 4 | ABSENKBETRIEB |
+| 5 | WARMWASSER |
+| 11 | AUTOMATIK |
+| 14 | HANDBETRIEB |
+
+The adapter writes the numeric value expected by the target state.

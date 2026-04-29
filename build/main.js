@@ -93,9 +93,28 @@ class Heizungsmodi extends utils.Adapter {
             defaultMode: native.defaultMode ?? 'AUTOMATIK',
             preStartMinutes: Math.max(0, this.toNumber(native.preStartMinutes, 60)),
             postEndMinutes: Math.max(0, this.toNumber(native.postEndMinutes, 0)),
-            calendars: Array.isArray(native.calendars) ? native.calendars : [],
+            calendars: this.getCalendarSources(native),
             rules: Array.isArray(native.rules) ? native.rules : [],
         };
+    }
+    getCalendarSources(native) {
+        const additionalCalendars = Array.isArray(native.calendars)
+            ? native.calendars.filter(source => source && (this.toStringSafe(source.id).trim() || this.toStringSafe(source.icsUrl).trim() || this.toStringSafe(source.stateId).trim()))
+            : [];
+        const id = this.toStringSafe(native.calendarId).trim();
+        if (!id) {
+            return additionalCalendars;
+        }
+        const sourceType = native.calendarSourceType === 'state' ? 'state' : 'ical';
+        const primaryCalendar = {
+            enabled: true,
+            id,
+            name: this.toStringSafe(native.calendarName).trim() || id,
+            sourceType,
+            stateId: this.toStringSafe(native.calendarStateId).trim(),
+            icsUrl: this.toStringSafe(native.calendarIcsUrl).trim(),
+        };
+        return [primaryCalendar, ...additionalCalendars];
     }
     subscribeConfiguredSourceStates() {
         const stateIds = this.getConfig()

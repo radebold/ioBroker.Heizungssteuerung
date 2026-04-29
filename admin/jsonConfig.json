@@ -11,8 +11,8 @@
         "_intro": {
           "type": "staticText",
           "text": {
-            "en": "The adapter evaluates calendar entries and writes the configured heating operating mode to the selected target state. Keep dry-run enabled until the rules are tested.",
-            "de": "Der Adapter wertet Kalendereinträge aus und schreibt die konfigurierte Heizungs-Betriebsart in den ausgewählten Ziel-State. Dry-Run aktiv lassen, bis die Regeln getestet sind."
+            "en": "The adapter evaluates calendar entries and writes the configured Stiebel ISG operating mode to the selected target state. Keep dry-run enabled until the rules are tested.",
+            "de": "Der Adapter wertet Kalendereinträge aus und schreibt die konfigurierte Stiebel-ISG-Betriebsart in den ausgewählten Ziel-State. Dry-Run aktiv lassen, bis die Regeln getestet sind."
           },
           "newLine": true,
           "sm": 12
@@ -30,14 +30,19 @@
         "targetState": {
           "type": "objectId",
           "label": {
-            "en": "Target state for heating mode",
-            "de": "Ziel-State für Betriebsart"
+            "en": "Heating operating mode state to write to",
+            "de": "Betriebsart-State der Heizung, der geschrieben werden soll"
           },
           "types": [
             "state"
           ],
           "newLine": true,
-          "sm": 8
+          "sm": 8,
+          "help": {
+            "en": "For your Stiebel ISG heating this is expected to be stiebel-isg.0.Start.val39. Use the search field to select another ioBroker state if needed.",
+            "de": "Für deine Stiebel-ISG-Heizung ist das voraussichtlich stiebel-isg.0.Start.val39. Über das Suchfeld kann ein anderer ioBroker-State übernommen werden."
+          },
+          "default": "stiebel-isg.0.Start.val39"
         },
         "writeAck": {
           "type": "checkbox",
@@ -51,8 +56,8 @@
         "pollInterval": {
           "type": "number",
           "label": {
-            "en": "Evaluation interval in seconds",
-            "de": "Prüfintervall in Sekunden"
+            "en": "Check calendar every x seconds",
+            "de": "Kalender alle x Sekunden prüfen"
           },
           "min": 10,
           "max": 86400,
@@ -85,36 +90,178 @@
         "setDefaultWhenNoMatch": {
           "type": "checkbox",
           "label": {
-            "en": "Write default mode when no rule matches",
-            "de": "Standard-Betriebsart schreiben, wenn keine Regel passt"
+            "en": "Write default mode when no calendar entry matches",
+            "de": "Standard-Betriebsart schreiben, wenn kein Kalendereintrag passt"
           },
           "default": false,
           "newLine": true,
           "sm": 6
         },
         "defaultMode": {
-          "type": "text",
+          "type": "select",
           "label": {
-            "en": "Default heating mode/value",
-            "de": "Standard-Betriebsart/Wert"
+            "en": "Default operating mode",
+            "de": "Standard-Betriebsart"
           },
           "default": "AUTOMATIK",
-          "sm": 6
+          "sm": 6,
+          "options": [
+            {
+              "label": {
+                "en": "0 - NOTBETRIEB",
+                "de": "0 - NOTBETRIEB"
+              },
+              "value": "NOTBETRIEB"
+            },
+            {
+              "label": {
+                "en": "1 - BEREITSCHAFT",
+                "de": "1 - BEREITSCHAFT"
+              },
+              "value": "BEREITSCHAFT"
+            },
+            {
+              "label": {
+                "en": "3 - TAGBETRIEB",
+                "de": "3 - TAGBETRIEB"
+              },
+              "value": "TAGBETRIEB"
+            },
+            {
+              "label": {
+                "en": "4 - ABSENKBETRIEB",
+                "de": "4 - ABSENKBETRIEB"
+              },
+              "value": "ABSENKBETRIEB"
+            },
+            {
+              "label": {
+                "en": "5 - WARMWASSER",
+                "de": "5 - WARMWASSER"
+              },
+              "value": "WARMWASSER"
+            },
+            {
+              "label": {
+                "en": "11 - AUTOMATIK",
+                "de": "11 - AUTOMATIK"
+              },
+              "value": "AUTOMATIK"
+            },
+            {
+              "label": {
+                "en": "14 - HANDBETRIEB",
+                "de": "14 - HANDBETRIEB"
+              },
+              "value": "HANDBETRIEB"
+            }
+          ],
+          "help": {
+            "en": "Only written when \"Write default mode when no calendar entry matches\" is enabled.",
+            "de": "Wird nur geschrieben, wenn „Standard-Betriebsart schreiben, wenn kein Kalendereintrag passt“ aktiviert ist."
+          }
         }
       }
     },
-    "calendars": {
+    "calendar": {
       "type": "panel",
       "label": {
-        "en": "Calendars",
-        "de": "Kalender"
+        "en": "Calendar source",
+        "de": "Kalenderquelle"
       },
       "items": {
         "_calendarHelp": {
           "type": "staticText",
           "text": {
-            "en": "Define one or more calendar sources. Use either an ioBroker state from the iCal/Google Calendar adapter or a private Google Calendar iCal URL.",
-            "de": "Lege eine oder mehrere Kalenderquellen an. Nutze entweder einen ioBroker-State aus dem iCal-/Google-Kalender-Adapter oder eine private Google-Kalender-iCal-URL."
+            "en": "Recommended: paste the private Google iCal URL ending with basic.ics. The Calendar ID is only an internal short name and must be used again in the rules, normally home.",
+            "de": "Empfohlen: Füge die private Google-iCal-URL ein, die auf basic.ics endet. Die Kalender-ID ist nur ein interner Kurzname und muss in den Regeln wiederverwendet werden, normalerweise home."
+          },
+          "newLine": true,
+          "sm": 12
+        },
+        "calendarId": {
+          "type": "text",
+          "label": {
+            "en": "Internal calendar ID used in rules",
+            "de": "Interne Kalender-ID für die Regeln"
+          },
+          "default": "home",
+          "newLine": true,
+          "sm": 4,
+          "help": {
+            "en": "Free internal name, for example home. Use the same value in the rules column Calendar ID.",
+            "de": "Frei wählbarer interner Name, z. B. home. Genau diesen Wert verwendest du später in der Regel-Spalte Kalender-ID."
+          }
+        },
+        "calendarName": {
+          "type": "text",
+          "label": {
+            "en": "Display name",
+            "de": "Anzeigename"
+          },
+          "default": "Familienkalender",
+          "sm": 4
+        },
+        "calendarSourceType": {
+          "type": "select",
+          "label": {
+            "en": "Calendar source type",
+            "de": "Art der Kalenderquelle"
+          },
+          "default": "ical",
+          "sm": 4,
+          "options": [
+            {
+              "label": {
+                "en": "Private Google/iCal URL (recommended)",
+                "de": "Private Google/iCal-URL (empfohlen)"
+              },
+              "value": "ical"
+            },
+            {
+              "label": {
+                "en": "ioBroker calendar state (advanced)",
+                "de": "ioBroker-Kalender-State (erweitert)"
+              },
+              "value": "state"
+            }
+          ]
+        },
+        "calendarIcsUrl": {
+          "type": "text",
+          "label": {
+            "en": "Private Google/iCal URL ending with basic.ics",
+            "de": "Private Google/iCal-URL, endet mit basic.ics"
+          },
+          "newLine": true,
+          "sm": 12,
+          "encrypted": true,
+          "help": {
+            "en": "Paste the private Google Calendar iCal address here. Do not store this URL in GitHub because it grants read access to the calendar.",
+            "de": "Hier die private Google-Kalender-iCal-Adresse einfügen. Diese URL nicht in GitHub speichern, denn sie erlaubt Lesezugriff auf den Kalender."
+          }
+        },
+        "calendarStateId": {
+          "type": "objectId",
+          "label": {
+            "en": "ioBroker calendar state (only for source type ioBroker state)",
+            "de": "ioBroker-Kalender-State (nur bei Quelle ioBroker-State)"
+          },
+          "types": [
+            "state"
+          ],
+          "newLine": true,
+          "sm": 12,
+          "help": {
+            "en": "Only needed if the calendar is already available through another ioBroker adapter. Leave empty when using the private iCal URL above.",
+            "de": "Nur nötig, wenn der Kalender bereits über einen anderen ioBroker-Adapter als State vorhanden ist. Bei Nutzung der iCal-URL oben leer lassen."
+          }
+        },
+        "_legacyHelp": {
+          "type": "staticText",
+          "text": {
+            "en": "Advanced multi-calendar table. Leave empty unless you explicitly need more than one calendar source.",
+            "de": "Erweiterte Mehrkalender-Tabelle. Leer lassen, außer du brauchst ausdrücklich mehrere Kalenderquellen."
           },
           "newLine": true,
           "sm": 12
@@ -122,8 +269,8 @@
         "calendars": {
           "type": "table",
           "label": {
-            "en": "Calendar sources",
-            "de": "Kalenderquellen"
+            "en": "Additional calendar sources (optional)",
+            "de": "Zusätzliche Kalenderquellen (optional)"
           },
           "showSecondAddAt": 5,
           "clone": true,
@@ -141,25 +288,25 @@
                 "en": "Active",
                 "de": "Aktiv"
               },
-              "width": "75px",
+              "width": "70px",
               "default": true
             },
             {
               "attr": "id",
               "type": "text",
               "title": {
-                "en": "Calendar ID",
-                "de": "Kalender-ID"
+                "en": "Internal ID",
+                "de": "Interne ID"
               },
-              "width": "150px",
-              "default": "home"
+              "width": "130px",
+              "default": "home2"
             },
             {
               "attr": "name",
               "type": "text",
               "title": {
-                "en": "Name",
-                "de": "Name"
+                "en": "Display name",
+                "de": "Anzeigename"
               },
               "width": "180px",
               "default": ""
@@ -168,49 +315,49 @@
               "attr": "sourceType",
               "type": "select",
               "title": {
-                "en": "Source",
-                "de": "Quelle"
+                "en": "Source type",
+                "de": "Quellentyp"
               },
-              "width": "150px",
-              "default": "state",
+              "width": "180px",
+              "default": "ical",
               "options": [
+                {
+                  "label": {
+                    "en": "Private iCal URL",
+                    "de": "Private iCal-URL"
+                  },
+                  "value": "ical"
+                },
                 {
                   "label": {
                     "en": "ioBroker state",
                     "de": "ioBroker-State"
                   },
                   "value": "state"
-                },
-                {
-                  "label": {
-                    "en": "Google/iCal URL",
-                    "de": "Google/iCal-URL"
-                  },
-                  "value": "ical"
                 }
               ]
-            },
-            {
-              "attr": "stateId",
-              "type": "objectId",
-              "title": {
-                "en": "Calendar state",
-                "de": "Kalender-State"
-              },
-              "types": [
-                "state"
-              ],
-              "width": "360px",
-              "default": ""
             },
             {
               "attr": "icsUrl",
               "type": "text",
               "title": {
-                "en": "Private iCal URL",
-                "de": "Private iCal-URL"
+                "en": "iCal URL for source type iCal",
+                "de": "iCal-URL bei Quellentyp iCal"
               },
               "width": "420px",
+              "default": ""
+            },
+            {
+              "attr": "stateId",
+              "type": "objectId",
+              "title": {
+                "en": "State ID for source type state",
+                "de": "State-ID bei Quellentyp State"
+              },
+              "types": [
+                "state"
+              ],
+              "width": "360px",
               "default": ""
             }
           ]
@@ -227,8 +374,17 @@
         "_rulesHelp": {
           "type": "staticText",
           "text": {
-            "en": "Rules are evaluated by priority. The first matching rule writes its target value. If the target state defines enum states, labels like AUTOMATIK can be mapped automatically to the matching numeric/state key.",
-            "de": "Regeln werden nach Priorität ausgewertet. Die erste passende Regel schreibt ihren Zielwert. Wenn der Ziel-State Enum-Werte definiert, können Bezeichnungen wie AUTOMATIK automatisch auf den passenden numerischen/State-Schlüssel gemappt werden."
+            "en": "Example: Calendar ID home, Field Title, Comparison contains, Search text Urlaub, Operating mode ABSENKBETRIEB. Rules are evaluated by priority. Highest number wins.",
+            "de": "Beispiel: Kalender-ID home, Feld Titel, Vergleich enthält, Suchtext Urlaub, Betriebsart ABSENKBETRIEB. Regeln werden nach Priorität ausgewertet. Die höchste Zahl gewinnt."
+          },
+          "newLine": true,
+          "sm": 12
+        },
+        "_modesHelp": {
+          "type": "staticText",
+          "text": {
+            "en": "Available Stiebel ISG operating modes: 0 NOTBETRIEB, 1 BEREITSCHAFT, 3 TAGBETRIEB, 4 ABSENKBETRIEB, 5 WARMWASSER, 11 AUTOMATIK, 14 HANDBETRIEB.",
+            "de": "Verfügbare Stiebel-ISG-Betriebsarten: 0 NOTBETRIEB, 1 BEREITSCHAFT, 3 TAGBETRIEB, 4 ABSENKBETRIEB, 5 WARMWASSER, 11 AUTOMATIK, 14 HANDBETRIEB."
           },
           "newLine": true,
           "sm": 12
@@ -236,8 +392,8 @@
         "rules": {
           "type": "table",
           "label": {
-            "en": "Calendar comparisons and heating modes",
-            "de": "Kalender-Vergleiche und Betriebsarten"
+            "en": "Calendar rules and heating modes",
+            "de": "Kalender-Regeln und Heizungs-Betriebsarten"
           },
           "showSecondAddAt": 5,
           "clone": true,
@@ -249,7 +405,7 @@
                 "en": "Active",
                 "de": "Aktiv"
               },
-              "width": "75px",
+              "width": "70px",
               "default": true
             },
             {
@@ -259,32 +415,32 @@
                 "en": "Calendar ID",
                 "de": "Kalender-ID"
               },
-              "width": "150px",
+              "width": "130px",
               "default": "home"
             },
             {
               "attr": "field",
               "type": "select",
               "title": {
-                "en": "Field",
-                "de": "Feld"
+                "en": "Where to search",
+                "de": "Wo suchen"
               },
-              "width": "130px",
-              "default": "all",
+              "width": "145px",
+              "default": "title",
               "options": [
-                {
-                  "label": {
-                    "en": "All",
-                    "de": "Alle"
-                  },
-                  "value": "all"
-                },
                 {
                   "label": {
                     "en": "Title",
                     "de": "Titel"
                   },
                   "value": "title"
+                },
+                {
+                  "label": {
+                    "en": "Title + description + location",
+                    "de": "Titel + Beschreibung + Ort"
+                  },
+                  "value": "all"
                 },
                 {
                   "label": {
@@ -316,7 +472,7 @@
                 "en": "Comparison",
                 "de": "Vergleich"
               },
-              "width": "150px",
+              "width": "145px",
               "default": "contains",
               "options": [
                 {
@@ -360,21 +516,76 @@
               "attr": "pattern",
               "type": "text",
               "title": {
-                "en": "Search text / RegEx",
-                "de": "Suchtext / RegEx"
+                "en": "Calendar text",
+                "de": "Kalendertext"
               },
-              "width": "260px",
-              "default": ""
+              "width": "220px",
+              "default": "Urlaub"
             },
             {
               "attr": "targetValue",
-              "type": "text",
+              "type": "select",
               "title": {
-                "en": "Heating mode/value",
-                "de": "Betriebsart/Wert"
+                "en": "Operating mode",
+                "de": "Betriebsart"
               },
-              "width": "180px",
-              "default": "AUTOMATIK"
+              "width": "220px",
+              "default": "ABSENKBETRIEB",
+              "options": [
+                {
+                  "label": {
+                    "en": "0 - NOTBETRIEB",
+                    "de": "0 - NOTBETRIEB"
+                  },
+                  "value": "NOTBETRIEB"
+                },
+                {
+                  "label": {
+                    "en": "1 - BEREITSCHAFT",
+                    "de": "1 - BEREITSCHAFT"
+                  },
+                  "value": "BEREITSCHAFT"
+                },
+                {
+                  "label": {
+                    "en": "3 - TAGBETRIEB",
+                    "de": "3 - TAGBETRIEB"
+                  },
+                  "value": "TAGBETRIEB"
+                },
+                {
+                  "label": {
+                    "en": "4 - ABSENKBETRIEB",
+                    "de": "4 - ABSENKBETRIEB"
+                  },
+                  "value": "ABSENKBETRIEB"
+                },
+                {
+                  "label": {
+                    "en": "5 - WARMWASSER",
+                    "de": "5 - WARMWASSER"
+                  },
+                  "value": "WARMWASSER"
+                },
+                {
+                  "label": {
+                    "en": "11 - AUTOMATIK",
+                    "de": "11 - AUTOMATIK"
+                  },
+                  "value": "AUTOMATIK"
+                },
+                {
+                  "label": {
+                    "en": "14 - HANDBETRIEB",
+                    "de": "14 - HANDBETRIEB"
+                  },
+                  "value": "HANDBETRIEB"
+                }
+              ],
+              "help": {
+                "en": "The label is converted to the numeric value of the selected target state automatically.",
+                "de": "Die Bezeichnung wird automatisch auf den Zahlenwert des ausgewählten Ziel-States umgesetzt."
+              }
             },
             {
               "attr": "priority",
@@ -383,7 +594,7 @@
                 "en": "Priority",
                 "de": "Priorität"
               },
-              "width": "110px",
+              "width": "100px",
               "default": 100,
               "min": 0,
               "max": 10000

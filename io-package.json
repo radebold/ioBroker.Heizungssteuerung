@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "heizungsmodi",
-    "version": "0.6.0",
+    "version": "0.6.2",
     "news": {
+      "0.6.2": {
+        "en": "Add predefined Stiebel ISG operating modes and default target state for easier configuration.",
+        "de": "Vordefinierte Stiebel-ISG-Betriebsarten und Standard-Ziel-State für einfachere Konfiguration ergänzt."
+      },
+      "0.6.1": {
+        "en": "Simplify calendar configuration for direct Google iCal usage and clarify labels/help texts.",
+        "de": "Vereinfachte Kalender-Konfiguration für direkte Google-iCal-Nutzung und klarere Beschriftungen/Hilfetexte."
+      },
       "0.6.0": {
         "en": "Rename adapter to heizungsmodi to avoid conflict with the existing public ioBroker.heizungssteuerung adapter and add a clearer icon.",
         "de": "Umbenennung in heizungsmodi, um Konflikt mit dem bestehenden öffentlichen Adapter ioBroker.heizungssteuerung zu vermeiden, sowie klareres Icon ergänzt."
@@ -73,14 +81,19 @@
   "native": {
     "pollInterval": 60,
     "dryRun": true,
-    "targetState": "",
+    "targetState": "stiebel-isg.0.Start.val39",
     "writeAck": false,
     "setDefaultWhenNoMatch": false,
     "defaultMode": "AUTOMATIK",
     "preStartMinutes": 60,
     "postEndMinutes": 0,
     "calendars": [],
-    "rules": []
+    "rules": [],
+    "calendarSourceType": "ical",
+    "calendarId": "home",
+    "calendarName": "Familienkalender",
+    "calendarStateId": "",
+    "calendarIcsUrl": ""
   },
   "objects": [],
   "instanceObjects": [
