@@ -45,7 +45,7 @@
     "@iobroker/adapter-dev": "^1.5.0",
     "@iobroker/testing": "^5.1.0",
     "@types/node": "^22.10.0",
-    "eslint": "^9.17.0",
+    "eslint": "^10.2.1",
     "mocha": "^11.7.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.19.0"
