@@ -123,3 +123,7 @@ This custom build contains predefined operating modes for the target state `stie
 | 14 | HANDBETRIEB |
 
 The adapter writes the numeric value expected by the target state.
+
+## RAM-saving scheduled mode
+
+Since version 0.6.5 the adapter runs in ioBroker `schedule` mode. It does not stay alive permanently. It starts according to the instance schedule, evaluates the calendar once, writes the operating mode if required, and stops again. Configure the rhythm in the instance schedule.

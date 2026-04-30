@@ -57,17 +57,14 @@
             "de": "Normalerweise aus lassen. Befehle an Adapter werden üblicherweise mit ack=false geschrieben."
           }
         },
-        "pollInterval": {
-          "type": "number",
-          "label": {
-            "en": "Check calendar every x seconds",
-            "de": "Kalender alle x Sekunden prüfen"
+        "_scheduleInfo": {
+          "type": "staticText",
+          "text": {
+            "en": "This adapter runs in ioBroker scheduled mode. It starts only at the instance cron schedule, checks the calendar once, writes the mode if needed, and then stops again. Adjust the rhythm in the instance schedule, not here.",
+            "de": "Dieser Adapter läuft im ioBroker-Zeitplanmodus. Er startet nur nach dem Instanz-Cron-Zeitplan, prüft den Kalender einmal, schreibt bei Bedarf die Betriebsart und beendet sich danach wieder. Den Rhythmus stellst du im Instanz-Zeitplan ein, nicht hier."
           },
-          "min": 10,
-          "max": 86400,
-          "default": 60,
           "newLine": true,
-          "sm": 4
+          "sm": 12
         },
         "preStartMinutes": {
           "type": "number",

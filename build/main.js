@@ -45,25 +45,33 @@ class Heizungsmodi extends utils.Adapter {
         this.on('unload', this.onUnload.bind(this));
     }
     async onReady() {
-        await this.ensureRuntimeObjects();
-        await this.setStateAsync('info.connection', { val: true, ack: true });
-        await this.setStateAsync('result.dryRun', { val: this.getConfig().dryRun, ack: true });
-        this.subscribeStates('control.forceEvaluation');
-        this.subscribeConfiguredSourceStates();
-        this.scheduleEvaluation();
-        await this.evaluateHeatingMode('adapter-start');
+        try {
+            await this.ensureRuntimeObjects();
+            await this.setStateAsync('info.connection', { val: true, ack: true });
+            await this.setStateAsync('result.dryRun', { val: this.getConfig().dryRun, ack: true });
+            await this.evaluateHeatingMode('scheduled-start');
+        }
+        finally {
+            await this.finishScheduledRun();
+        }
     }
     async onUnload(callback) {
         try {
-            if (this.evaluationTimer) {
-                clearInterval(this.evaluationTimer);
-                this.evaluationTimer = undefined;
-            }
             await this.setStateAsync('info.connection', { val: false, ack: true });
         }
         finally {
             callback();
         }
+    }
+    async finishScheduledRun() {
+        await this.setStateAsync('info.connection', { val: false, ack: true });
+        this.log.debug('Scheduled evaluation finished. Stopping adapter until next cron start.');
+        const adapterWithTerminate = this;
+        if (typeof adapterWithTerminate.terminate === 'function') {
+            adapterWithTerminate.terminate('Scheduled evaluation finished', 0);
+            return;
+        }
+        setTimeout(() => process.exit(0), 250);
     }
     async onStateChange(id, state) {
         if (!state) {

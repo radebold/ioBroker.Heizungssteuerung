@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "heizungsmodi",
-    "version": "0.6.4",
+    "version": "0.6.5",
     "news": {
+      "0.6.5": {
+        "en": "Switch adapter to scheduled mode to reduce RAM usage between calendar checks.",
+        "de": "Adapter auf Zeitplan-Modus umgestellt, damit zwischen Kalenderprüfungen kein dauerhaftes RAM belegt wird."
+      },
       "0.6.4": {
         "en": "Fix TypeScript build for GitHub URL installation and keep the simplified one-calendar configuration.",
         "de": "Korrektur des TypeScript-Builds fuer die GitHub-URL-Installation und Beibehaltung der vereinfachten Ein-Kalender-Konfiguration."
@@ -62,7 +66,9 @@
     "extIcon": "https://raw.githubusercontent.com/radebold/ioBroker.heizungsmodi/main/admin/heizungsmodi.svg",
     "readme": "https://github.com/radebold/ioBroker.heizungsmodi/blob/main/README.md",
     "loglevel": "info",
-    "mode": "daemon",
+    "mode": "schedule",
+    "schedule": "*/15 * * * *",
+    "allowInit": true,
     "type": "climate-control",
     "compact": true,
     "connectionType": "local",
@@ -87,7 +93,7 @@
     "title": "Heating Mode Scheduler"
   },
   "native": {
-    "pollInterval": 60,
+    "pollInterval": 900,
     "dryRun": true,
     "targetState": "stiebel-isg.0.Start.val39",
     "writeAck": false,

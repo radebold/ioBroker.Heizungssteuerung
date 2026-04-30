@@ -55,8 +55,6 @@ interface MatchResult {
 }
 
 class Heizungsmodi extends utils.Adapter {
-    private evaluationTimer?: NodeJS.Timeout;
-
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({
             ...options,
@@ -69,27 +67,39 @@ class Heizungsmodi extends utils.Adapter {
     }
 
     private async onReady(): Promise<void> {
-        await this.ensureRuntimeObjects();
-        await this.setStateAsync('info.connection', { val: true, ack: true });
-        await this.setStateAsync('result.dryRun', { val: this.getConfig().dryRun, ack: true });
+        try {
+            await this.ensureRuntimeObjects();
+            await this.setStateAsync('info.connection', { val: true, ack: true });
+            await this.setStateAsync('result.dryRun', { val: this.getConfig().dryRun, ack: true });
 
-        this.subscribeStates('control.forceEvaluation');
-        this.subscribeConfiguredSourceStates();
-        this.scheduleEvaluation();
-
-        await this.evaluateHeatingMode('adapter-start');
+            await this.evaluateHeatingMode('scheduled-start');
+        } finally {
+            await this.finishScheduledRun();
+        }
     }
 
     private async onUnload(callback: () => void): Promise<void> {
         try {
-            if (this.evaluationTimer) {
-                clearInterval(this.evaluationTimer);
-                this.evaluationTimer = undefined;
-            }
             await this.setStateAsync('info.connection', { val: false, ack: true });
         } finally {
             callback();
         }
+    }
+
+    private async finishScheduledRun(): Promise<void> {
+        await this.setStateAsync('info.connection', { val: false, ack: true });
+        this.log.debug('Scheduled evaluation finished. Stopping adapter until next cron start.');
+
+        const adapterWithTerminate = this as unknown as {
+            terminate?: (reason: string, exitCode?: number) => void;
+        };
+
+        if (typeof adapterWithTerminate.terminate === 'function') {
+            adapterWithTerminate.terminate('Scheduled evaluation finished', 0);
+            return;
+        }
+
+        setTimeout(() => process.exit(0), 250);
     }
 
     private async onStateChange(id: string, state: { val: unknown; ack: boolean } | null | undefined): Promise<void> {
@@ -156,25 +166,6 @@ class Heizungsmodi extends utils.Adapter {
         };
 
         return [primaryCalendar, ...additionalCalendars];
-    }
-
-    private subscribeConfiguredSourceStates(): void {
-        const stateIds = this.getConfig()
-            .calendars
-            .filter(source => source.enabled && source.sourceType === 'state' && source.stateId)
-            .map(source => source.stateId as string);
-
-        for (const stateId of new Set(stateIds)) {
-            this.subscribeForeignStates(stateId);
-            this.log.debug(`Subscribed to calendar source state ${stateId}`);
-        }
-    }
-
-    private scheduleEvaluation(): void {
-        const intervalSeconds = Math.max(10, this.getConfig().pollInterval);
-        this.evaluationTimer = setInterval(() => {
-            void this.evaluateHeatingMode('timer');
-        }, intervalSeconds * 1000);
     }
 
     private async ensureRuntimeObjects(): Promise<void> {

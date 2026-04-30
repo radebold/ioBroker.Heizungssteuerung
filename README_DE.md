@@ -135,3 +135,7 @@ This custom build contains predefined operating modes for the target state `stie
 | 14 | HANDBETRIEB |
 
 The adapter writes the numeric value expected by the target state.
+
+## RAM-sparender Zeitplanmodus
+
+Ab Version 0.6.5 läuft der Adapter im ioBroker-Modus `schedule`. Er bleibt nicht dauerhaft aktiv, sondern startet nach dem Instanz-Zeitplan, prüft den Kalender einmal, schreibt bei Bedarf die Betriebsart und beendet sich danach wieder. Den Rhythmus stellst du in der Instanzplanung ein.
